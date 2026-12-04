@@ -777,7 +777,7 @@ function showNudge(message) {
 // Returns false when it is blocked immediately.
 // - onShown: optional, runs once the bubble is on screen.
 function presentNudge(text, replies, onShown) {
-  if (isChatOpen() || controls.isMenuOpen()) return;
+  if (isChatOpen() || controls.isMenuOpen()) return false;
   const { cueAnimation } = window.NUDGE_CONFIG;
   const token = ++sequenceToken;
   // Only hands back to the rest pose if nothing newer has started, so the
@@ -792,6 +792,7 @@ function presentNudge(text, replies, onShown) {
     nudge.show(text, replies);
     if (onShown) onShown();
   }, getAnimationLengthMs(cueAnimation));
+  return true;
 }
 
 // --- NUDGE TIMING ---
